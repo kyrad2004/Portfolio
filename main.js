@@ -81,118 +81,6 @@
     }
 
     /* ---------------------------------------------------------------
-       Hero: cycle the role words in the sub-headline.
-       --------------------------------------------------------------- */
-    function setupRotator() {
-        var rotator = document.querySelector('.rotator');
-        if (!rotator) return;
-
-        var items = rotator.querySelectorAll('.rotator-item');
-        if (items.length < 2) return;
-
-        // Size the container to the visible word, otherwise the grid cell is
-        // as wide as the longest option and the rest of the sentence sits
-        // behind a gap.
-        function fitTo(el) {
-            rotator.style.width = el.getBoundingClientRect().width + 'px';
-        }
-
-        var index = 0;
-
-        function begin() {
-            fitTo(items[0]);
-            if (reduceMotion) return;
-            cycle();
-        }
-
-        // Widths depend on the webfont, so wait for it where we can.
-        if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(begin).catch(begin);
-        } else {
-            begin();
-        }
-
-        window.addEventListener('resize', function () { fitTo(items[index]); });
-
-        function cycle() {
-        setInterval(function () {
-            var current = items[index];
-            index = (index + 1) % items.length;
-            var next = items[index];
-
-            current.classList.remove('is-active');
-            current.classList.add('is-leaving');
-            next.classList.add('is-active');
-            fitTo(next);
-
-            // Park the outgoing word below again once it has faded out,
-            // so it slides up from the bottom on its next turn.
-            setTimeout(function () {
-                current.classList.remove('is-leaving');
-            }, 500);
-        }, 2600);
-        }
-    }
-
-    /* ---------------------------------------------------------------
-       Hero: tilt the headshot toward the pointer.
-       --------------------------------------------------------------- */
-    function setupTilt() {
-        var tilt = document.querySelector('.headshot-tilt');
-        var hero = document.querySelector('.intro-section');
-        if (!tilt || !hero || reduceMotion) return;
-        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-        var frame = null;
-
-        hero.addEventListener('mousemove', function (e) {
-            if (frame) return;
-            frame = requestAnimationFrame(function () {
-                frame = null;
-                var box = hero.getBoundingClientRect();
-                var x = (e.clientX - box.left) / box.width - 0.5;
-                var y = (e.clientY - box.top) / box.height - 0.5;
-                tilt.style.transform =
-                    'perspective(900px) rotateY(' + (x * 12).toFixed(2) + 'deg) ' +
-                    'rotateX(' + (-y * 12).toFixed(2) + 'deg)';
-            });
-        });
-
-        hero.addEventListener('mouseleave', function () {
-            tilt.style.transform = '';
-        });
-    }
-
-    /* ---------------------------------------------------------------
-       Thin progress bar showing how far down the page you are.
-       --------------------------------------------------------------- */
-    function setupScrollProgress() {
-        var bar = document.createElement('div');
-        bar.className = 'scroll-progress';
-        var fill = document.createElement('span');
-        bar.appendChild(fill);
-        document.body.appendChild(bar);
-
-        var ticking = false;
-
-        function update() {
-            ticking = false;
-            var scrollable = document.documentElement.scrollHeight - window.innerHeight;
-            var pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-            fill.style.width = Math.min(100, Math.max(0, pct)) + '%';
-        }
-
-        window.addEventListener('scroll', function () {
-            if (ticking) return;
-            ticking = true;
-            requestAnimationFrame(update);
-        }, { passive: true });
-
-        window.addEventListener('resize', update);
-        update();
-    }
-
-    /* ---------------------------------------------------------------
        Cover: drift the image slower than the page and fade the overlay
        out as it scrolls away.
        --------------------------------------------------------------- */
@@ -268,9 +156,6 @@
     }
 
     setupReveal();
-    setupRotator();
-    setupTilt();
     setupCoverParallax();
     setupNavOverlay();
-    setupScrollProgress();
 })();
