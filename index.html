@@ -16,10 +16,10 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!--Bump ?v= whenever styles.css or main.js changes, so returning
         visitors are not served a cached copy against new markup-->
-    <link rel="stylesheet" href="styles.css?v=20260919">
+    <link rel="stylesheet" href="styles.css?v=20261225">
     <!--Adds the motion hooks only when JS is on, so the page is fully visible without it-->
     <script>document.documentElement.classList.add('js-motion');</script>
-    <script src="main.js?v=20260919" defer></script>
+    <script src="main.js?v=20261225" defer></script>
 </head>
 <body class="has-cover">
     <!--TOP NAV NAV-->
@@ -171,6 +171,70 @@
                 <div class="headshot-frame">
                     <img src="images/Headshot.webp" alt="Kyra Dang headshot">
                 </div>
+            </div>
+        </section>
+        <!--SECTION 3: HOBBIES-->
+        <!--EDIT CAPTIONS HERE: change the text inside each <figcaption>.
+            Nothing else needs touching. The alt="" text is what screen
+            readers announce, so it is worth updating too.-->
+        <section id="outside" class="hobbies">
+            <div class="hobbies-head">
+                <h2>Outside of class</h2>
+                <div class="hobby-nav-group">
+                    <button class="hobby-nav hobby-prev" type="button" aria-label="Scroll photos left">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="hobby-nav hobby-next" type="button" aria-label="Scroll photos right">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hobby-strip-wrap">
+                <ul class="hobby-strip" tabindex="0" role="group" aria-label="Photos from outside of class">
+                    <li>
+                        <figure>
+                            <img src="images/hobby-rome.webp" width="1200" height="1600" loading="lazy"
+                                 alt="Standing on the Spanish Steps in Rome on an overcast day">
+                            <figcaption>Rome, Italy &mdash; add your caption</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure>
+                            <img src="images/hobby-concert-outdoor.webp" width="1600" height="1200" loading="lazy"
+                                 alt="An outdoor concert at night, the singer shown on a large side screen">
+                            <figcaption>Concert &mdash; add your caption</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure>
+                            <img src="images/hobby-concert-arena.webp" width="1600" height="1200" loading="lazy"
+                                 alt="An arena concert seen from above, red lighting and lasers over the crowd">
+                            <figcaption>Concert &mdash; add your caption</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure>
+                            <img src="images/hobby-desert-cat.webp" width="1200" height="1600" loading="lazy"
+                                 alt="Leaning down to pet a cat in a tented desert restaurant with patterned rugs">
+                            <figcaption>Travel &mdash; add your caption</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure>
+                            <img src="images/hobby-golden-gate.webp" width="1600" height="1200" loading="lazy"
+                                 alt="The Golden Gate Bridge seen from the shoreline on a clear day">
+                            <figcaption>San Francisco &mdash; add your caption</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure>
+                            <img src="images/hobby-yoga.webp" width="1600" height="1200" loading="lazy"
+                                 alt="Three of us after a class, in front of the CorePower Yoga sign">
+                            <figcaption>Yoga &mdash; add your caption</figcaption>
+                        </figure>
+                    </li>
+                </ul>
             </div>
         </section>
     </main>
