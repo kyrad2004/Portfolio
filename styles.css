@@ -184,9 +184,10 @@ main {
    the copy is dark-on-light and the nav is the ordinary solid bar. */
 .hero {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    /* The strip gets the wider share, which pulls it left toward the copy */
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
     align-items: center;
-    gap: clamp(32px, 4vw, 64px);
+    gap: clamp(26px, 3vw, 44px);
     min-height: calc(100vh - 160px);
     padding-bottom: clamp(30px, 4vw, 50px);
 }
