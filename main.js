@@ -155,7 +155,57 @@
         update();
     }
 
+
+    /* ---------------------------------------------------------------
+       Hobbies strip: the row scrolls natively, so these only nudge it
+       and reflect whether there is anywhere left to go.
+       --------------------------------------------------------------- */
+    function setupHobbyStrip() {
+        var section = document.querySelector('.hobbies');
+        if (!section) return;
+
+        var strip = section.querySelector('.hobby-strip');
+        var prev = section.querySelector('.hobby-prev');
+        var next = section.querySelector('.hobby-next');
+        if (!strip || !prev || !next) return;
+
+        function step() {
+            var card = strip.querySelector('li');
+            if (!card) return strip.clientWidth;
+            var gap = parseFloat(getComputedStyle(strip).columnGap || getComputedStyle(strip).gap) || 0;
+            return card.getBoundingClientRect().width + gap;
+        }
+
+        var ticking = false;
+
+        function update() {
+            ticking = false;
+            var max = strip.scrollWidth - strip.clientWidth;
+            section.classList.toggle('has-overflow', max > 1);
+            // 2px of slack: fractional scroll positions never land exactly on 0 or max
+            prev.disabled = strip.scrollLeft <= 2;
+            next.disabled = strip.scrollLeft >= max - 2;
+        }
+
+        function scrollBy(dir) {
+            strip.scrollBy({ left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+
+        prev.addEventListener('click', function () { scrollBy(-1); });
+        next.addEventListener('click', function () { scrollBy(1); });
+
+        strip.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(update);
+        }, { passive: true });
+
+        window.addEventListener('resize', update);
+        update();
+    }
+
     setupReveal();
     setupCoverParallax();
     setupNavOverlay();
+    setupHobbyStrip();
 })();
