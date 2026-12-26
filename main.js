@@ -17,6 +17,8 @@
             '.skills-section .cells .cell',
             '.skills-section .certification',
             '.experience-section .entry',
+            '.goals-section h2',
+            '.goal-list .goal',
             '.intro-section .text h2',
             '.intro-section .text p',
             '.intro-section .text .links',
@@ -204,6 +206,23 @@
         update();
     }
 
+
+    /* ---------------------------------------------------------------
+       Goals: write the done/total count from the list itself, so it
+       cannot drift when the list is edited by hand.
+       --------------------------------------------------------------- */
+    function setupGoalCount() {
+        var out = document.querySelector('[data-goal-count]');
+        if (!out) return;
+
+        var total = document.querySelectorAll('.goal-list .goal').length;
+        if (!total) return;
+
+        var done = document.querySelectorAll('.goal-list .goal.is-done').length;
+        out.textContent = done + ' of ' + total + ' done';
+    }
+
+    setupGoalCount();
     setupReveal();
     setupCoverParallax();
     setupNavOverlay();
