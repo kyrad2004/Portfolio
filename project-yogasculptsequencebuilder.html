@@ -90,7 +90,7 @@
             </a>
 
             <div class="project-detail-hero">
-                <img src="images/thirdeye-thumb.webp" alt="Photo of Sequence Builder">
+                <img src="images/sculpt-moves-thumb.webp" alt="Sculpt Sequencer Moves tab, showing an animated Child's Pose figure with the lower back highlighted and its setup, basic, and muscle action cues">
             </div>
 
             <div class="project-detail-meta">
@@ -99,11 +99,10 @@
             </div>
 
             <h1>Yoga Sculpt Sequence Builder</h1>
-            <p>Personal Project/p>
+            <p>Personal Project</p>
 
-            <p class="description">This past year I became a certified Corepower Yoga Sculpt Instructor. I plan and teach 60-minute workout classes that require knowledge of muscle groups, timing, music formulas, and effective cueing and teaching. To assist in my planning and instruction, I created Sculpt Sequencer to bring all of that into one tool. It lines up class plans with playlists by BPM, flags uneven sides or neglected muscle groups, and suggesrs exercise swaps that support a chosen muscle focus while keeping the class balanced. It also turns the sequence into a teaching script using structured formulas, with a library of 80+ animated moves to change exercises. This project utilized Claude Code and Spotify Developer APIs.
-              
-          
+            <p class="description">This past year I became a certified CorePower Yoga Sculpt Instructor. I plan and teach 60-minute workout classes that require knowledge of muscle groups, timing, music formulas, and effective cueing and teaching. To assist in my planning and instruction, I created Sculpt Sequencer to bring all of that into one tool. It lines up class plans with playlists by BPM, flags uneven sides or neglected muscle groups, and suggests exercise swaps that support a chosen muscle focus while keeping the class balanced. It also turns the sequence into a teaching script using structured formulas, with a library of 80+ animated moves to change exercises. This project utilized Claude Code and Spotify Developer APIs.</p>
+
             <div class="project-actions">
                 <a href="https://yoga-sculpt-sequencing.netlify.app/" target="_blank" rel="noopener noreferrer">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -114,6 +113,19 @@
                     <i class="fa-brands fa-github"></i>
                     <span>Sculpt Sequencer Repository</span>
                 </a>
+            </div>
+
+            <div class="demo-section">
+                <h3>Connecting to Spotify</h3>
+
+                <p class="description">Instructors already keep their class playlists in Spotify, so the app pulls them in directly rather than asking anyone to retype a tracklist. Sign-in uses the OAuth Authorization Code flow with PKCE, which means the whole app runs in the browser with no backend and no client secret to leak. It asks for a single read-only scope, <code>playlist-read-private</code>, so it can list playlists and read their tracks but can never play, modify, or post anything to an account. Access tokens are held in session storage and refresh themselves when they expire, with simultaneous requests sharing one refresh so a single-use refresh token is never spent twice. Because the redirect URI has to match the one registered with Spotify exactly, sign-in only works on the deployed site.</p>
+
+                <p class="description">Tempo was the harder half. Spotify has stopped giving new apps access to its audio-features endpoint, which is where BPM used to come from, so each track's BPM is looked up from ReccoBeats by its Spotify track ID instead, batched 40 at a time and range-checked to discard anything outside 30&ndash;250 BPM. The matching engine then ranks songs for a given class section by tempo first and length second, and will try half and double time so that a 60 BPM track can still anchor a 120 BPM block. Third-party BPMs are not always right, so the interface says as much, flags playlist items it could not read (podcasts or local files), and lets me override any tempo by hand before class.</p>
+
+                <a href="images/sculpt-music.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="images/sculpt-music.webp" alt="Sculpt Sequencer Music tab, listing songs pulled from a connected Spotify playlist with their BPM and length, a per-song section picker, and a Fix BPM override" class="schematic">
+                </a>
+                <p class="demo-note">The Music tab after connecting a playlist &mdash; songs arrive from Spotify, BPMs from ReccoBeats, each assignable to a class section. Click to view full size.</p>
             </div>
 
 
